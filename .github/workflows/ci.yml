@@ -9,22 +9,26 @@ on:
 jobs:
   cypress-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # 🔥 evita travar por horas
+    timeout-minutes: 20
 
     steps:
-      - name: 📥 Clonar repositório
+      - name: 📥 Checkout
         uses: actions/checkout@v4
 
-      - name: 🟢 Instalar Node.js
+      - name: 🟢 Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22  # 🔥 atualizado (evita depreciação)
+          node-version: 22
+          cache: 'npm'   # 🔥 acelera install
 
-      - name: 📦 Instalar dependências
-        run: npm ci  # 🔥 mais rápido e confiável no CI
+      - name: 📦 Install deps
+        run: npm ci
 
-      - name: ⚙️ Instalar Cypress
-        run: npx cypress install
+      - name: 🔍 Debug ambiente
+        run: |
+          node -v
+          npm -v
+          npx cypress verify
 
-      - name: 🚀 Rodar testes Cypress
-        run: npx cypress run --browser chrome
+      - name: 🚀 Run Cypress
+        run: npx cypress run --browser chrome --headless
